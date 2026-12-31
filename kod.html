@@ -34,21 +34,17 @@
   h1 { margin: 0; font-size: 22px; line-height: 28px; letter-spacing: -0.3px; }
   p { margin: 8px 0 0; color: var(--soluk); font-size: 15px; }
   .kod {
-    margin-top: 10px; padding: 20px 8px; text-align: center; border-radius: 12px;
+    margin-top: 22px; padding: 20px 8px; text-align: center; border-radius: 12px;
     background: var(--kutu); border: 1px solid var(--kutu-cizgi); color: var(--kod);
     font: 700 clamp(26px, 9vw, 36px)/1.15 "SF Mono", SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
     letter-spacing: 0.16em; padding-left: calc(8px + 0.16em);
     -webkit-user-select: all; user-select: all; overflow-wrap: anywhere;
   }
   button {
-    margin-top: 22px; width: 100%; min-height: 52px; border: 0; border-radius: 12px; cursor: pointer;
+    margin-top: 16px; width: 100%; min-height: 52px; border: 0; border-radius: 12px; cursor: pointer;
     background: var(--dugme); color: var(--dugme-yazi); font: inherit; font-weight: 700; font-size: 17px;
   }
   button:focus-visible { outline: 3px solid #F26F2A; outline-offset: 3px; }
-  button.ince {
-    margin-top: 6px; min-height: 44px; background: transparent; color: var(--soluk);
-    font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
-  }
   .durum { min-height: 22px; margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: var(--tamam); }
   .not { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--cizgi); font-size: 13px; }
   [hidden] { display: none !important; }
@@ -61,10 +57,9 @@
     <div id="var" hidden>
       <h1 data-m="baslik"></h1>
       <p data-m="aciklama"></p>
+      <div class="kod" id="kod"></div>
       <button type="button" id="kopyala" data-m="kopyala"></button>
       <div class="durum" id="durum" role="status" aria-live="polite"></div>
-      <div class="kod" id="kod" hidden></div>
-      <button type="button" class="ince" id="goster" data-m="goster"></button>
       <p class="not" data-m="not"></p>
     </div>
     <div id="yok" hidden>
@@ -81,29 +76,26 @@
 (function () {
   var METIN = {
     tr: {
-      sayfa: 'Mintloop – Giriş kodu', baslik: 'Giriş kodun hazır',
-      aciklama: '“Kodu kopyala”ya dokun, Mintloop’a dön ve “Yapıştır” de.',
+      sayfa: 'Mintloop – Giriş kodu', baslik: 'Giriş kodun',
+      aciklama: 'Kodu kopyala, Mintloop’a dön ve “Yapıştır”a dokun.',
       kopyala: 'Kodu kopyala', kopyalandi: 'Kopyalandı. Şimdi Mintloop’a dön ve “Yapıştır” de.',
-      goster: 'Kodu göster', gizle: 'Kodu gizle',
-      olmadi: 'Kopyalanamadı. “Kodu göster”e dokunup kodu elle yaz.',
+      olmadi: 'Kopyalanamadı. Koda basılı tutup kopyala ya da elle yaz.',
       not: 'Kod 1 saat geçerlidir ve yalnızca bir kez kullanılır. Bu sayfa kodu hiçbir yere göndermez.',
       yokBaslik: 'Kod bulunamadı', yokAciklama: 'Bu sayfayı e-postadaki “Kodu kopyala” düğmesinden aç. Olmuyorsa uygulamadan yeni kod iste.'
     },
     en: {
-      sayfa: 'Mintloop – Sign-in code', baslik: 'Your sign-in code is ready',
-      aciklama: 'Tap “Copy code”, go back to Mintloop and tap “Paste”.',
+      sayfa: 'Mintloop – Sign-in code', baslik: 'Your sign-in code',
+      aciklama: 'Copy the code, go back to Mintloop and tap “Paste”.',
       kopyala: 'Copy code', kopyalandi: 'Copied. Now go back to Mintloop and tap “Paste”.',
-      goster: 'Show code', gizle: 'Hide code',
-      olmadi: 'Could not copy. Tap “Show code” and type it in.',
+      olmadi: 'Could not copy. Press and hold the code to copy it, or type it in.',
       not: 'The code is valid for one hour and can be used once. This page does not send the code anywhere.',
       yokBaslik: 'No code found', yokAciklama: 'Open this page from the “Kodu kopyala” button in the email. If that does not work, request a new code in the app.'
     },
     de: {
-      sayfa: 'Mintloop – Anmeldecode', baslik: 'Dein Anmeldecode ist bereit',
-      aciklama: 'Tippe auf „Code kopieren“, geh zurück zu Mintloop und tippe auf „Einfügen“.',
+      sayfa: 'Mintloop – Anmeldecode', baslik: 'Dein Anmeldecode',
+      aciklama: 'Kopiere den Code, geh zurück zu Mintloop und tippe auf „Einfügen“.',
       kopyala: 'Code kopieren', kopyalandi: 'Kopiert. Jetzt zurück zu Mintloop und auf „Einfügen“ tippen.',
-      goster: 'Code anzeigen', gizle: 'Code ausblenden',
-      olmadi: 'Kopieren nicht möglich. Tippe auf „Code anzeigen“ und gib ihn ein.',
+      olmadi: 'Kopieren nicht möglich. Halte den Code gedrückt, um ihn zu kopieren, oder gib ihn ein.',
       not: 'Der Code ist eine Stunde gültig und nur einmal verwendbar. Diese Seite sendet den Code nirgendwohin.',
       yokBaslik: 'Kein Code gefunden', yokAciklama: 'Öffne diese Seite über die Schaltfläche „Kodu kopyala“ in der E-Mail. Klappt das nicht, fordere in der App einen neuen Code an.'
     }
@@ -121,15 +113,9 @@
 
   var kutu = document.getElementById('kod');
   var dugme = document.getElementById('kopyala');
-  var goster = document.getElementById('goster');
   var durum = document.getElementById('durum');
   kutu.textContent = kod;
   document.getElementById('var').hidden = false;
-  // Kod görünmez; başka cihazda elle yazmak isteyen "Kodu göster"e dokunur.
-  goster.addEventListener('click', function () {
-    kutu.hidden = !kutu.hidden;
-    goster.textContent = kutu.hidden ? m.goster : m.gizle;
-  });
 
   function eskiYol() {
     var alan = document.createElement('textarea');
