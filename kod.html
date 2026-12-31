@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Mintloop – Giriş kodu</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --zemin: #EEF4F3; --kart: #FFFFFF; --yazi: #132128; --soluk: #526270;
+    --kutu: #E2F6EF; --kutu-cizgi: #B0DFCD; --kod: #064B3A;
+    --dugme: #064B3A; --dugme-yazi: #FFFFFF; --tamam: #0B7A55; --cizgi: #DCE5E7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --zemin: #0E1719; --kart: #17242A; --yazi: #EAF1F1; --soluk: #9FB0B6;
+      --kutu: #12322A; --kutu-cizgi: #1F5445; --kod: #8FE8CB;
+      --dugme: #8FE8CB; --dugme-yazi: #06281F; --tamam: #8FE8CB; --cizgi: #2A3A40;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px; background: var(--zemin); color: var(--yazi);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 420px; }
+  .marka { display: flex; align-items: center; gap: 10px; margin: 0 4px 16px; font-weight: 700; font-size: 18px; }
+  .logo { width: 30px; height: 30px; border-radius: 9px; background: #8FE8CB; display: grid; place-items: center; }
+  .logo i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid #064B3A; border-top-color: #F26F2A; }
+  .kart { background: var(--kart); border-radius: 18px; padding: 28px 22px; border: 1px solid var(--cizgi); }
+  h1 { margin: 0; font-size: 22px; line-height: 28px; letter-spacing: -0.3px; }
+  p { margin: 8px 0 0; color: var(--soluk); font-size: 15px; }
+  .kod {
+    margin-top: 22px; padding: 20px 8px; text-align: center; border-radius: 12px;
+    background: var(--kutu); border: 1px solid var(--kutu-cizgi); color: var(--kod);
+    font: 700 clamp(26px, 9vw, 36px)/1.15 "SF Mono", SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+    letter-spacing: 0.16em; padding-left: calc(8px + 0.16em);
+    -webkit-user-select: all; user-select: all; overflow-wrap: anywhere;
+  }
+  button {
+    margin-top: 16px; width: 100%; min-height: 52px; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--dugme); color: var(--dugme-yazi); font: inherit; font-weight: 700; font-size: 17px;
+  }
+  button:focus-visible { outline: 3px solid #F26F2A; outline-offset: 3px; }
+  .durum { min-height: 22px; margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: var(--tamam); }
+  .not { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--cizgi); font-size: 13px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marka"><span class="logo" aria-hidden="true"><i></i></span><span>Mintloop</span></div>
+  <div class="kart">
+    <div id="var" hidden>
+      <h1 data-m="baslik"></h1>
+      <p data-m="aciklama"></p>
+      <div class="kod" id="kod" aria-live="off"></div>
+      <button type="button" id="kopyala" data-m="kopyala"></button>
+      <div class="durum" id="durum" role="status" aria-live="polite"></div>
+      <p class="not" data-m="not"></p>
+    </div>
+    <div id="yok" hidden>
+      <h1 data-m="yokBaslik"></h1>
+      <p data-m="yokAciklama"></p>
+    </div>
+    <noscript>
+      <h1>Mintloop</h1>
+      <p>Kod e-postanın içinde yazıyor. · The code is in the email. · Der Code steht in der E-Mail.</p>
+    </noscript>
+  </div>
+</main>
+<script>
+(function () {
+  var METIN = {
+    tr: {
+      sayfa: 'Mintloop – Giriş kodu', baslik: 'Giriş kodun',
+      aciklama: 'Kodu kopyala, Mintloop’a dön ve “Yapıştır”a dokun.',
+      kopyala: 'Kodu kopyala', kopyalandi: 'Kopyalandı. Şimdi Mintloop’a dön.',
+      olmadi: 'Kopyalanamadı. Koda basılı tutup kopyala.',
+      not: 'Kod 1 saat geçerlidir ve yalnızca bir kez kullanılır. Bu sayfa kodu hiçbir yere göndermez.',
+      yokBaslik: 'Kod bulunamadı', yokAciklama: 'Bu sayfayı e-postadaki “Kodu kopyala” düğmesinden aç ya da e-postadaki kodu uygulamaya elle yaz.'
+    },
+    en: {
+      sayfa: 'Mintloop – Sign-in code', baslik: 'Your sign-in code',
+      aciklama: 'Copy the code, go back to Mintloop and tap “Paste”.',
+      kopyala: 'Copy code', kopyalandi: 'Copied. Now go back to Mintloop.',
+      olmadi: 'Could not copy. Press and hold the code to copy it.',
+      not: 'The code is valid for one hour and can be used once. This page does not send the code anywhere.',
+      yokBaslik: 'No code found', yokAciklama: 'Open this page from the “Copy code” button in the email, or type the code from the email into the app.'
+    },
+    de: {
+      sayfa: 'Mintloop – Anmeldecode', baslik: 'Dein Anmeldecode',
+      aciklama: 'Kopiere den Code, geh zurück zu Mintloop und tippe auf „Einfügen“.',
+      kopyala: 'Code kopieren', kopyalandi: 'Kopiert. Jetzt zurück zu Mintloop.',
+      olmadi: 'Kopieren nicht möglich. Halte den Code gedrückt, um ihn zu kopieren.',
+      not: 'Der Code ist eine Stunde gültig und nur einmal verwendbar. Diese Seite sendet den Code nirgendwohin.',
+      yokBaslik: 'Kein Code gefunden', yokAciklama: 'Öffne diese Seite über die Schaltfläche „Kodu kopyala“ in der E-Mail oder gib den Code aus der E-Mail in der App ein.'
+    }
+  };
+  var dil = (navigator.language || 'tr').slice(0, 2).toLowerCase();
+  var m = METIN[dil] || METIN.en;
+  document.documentElement.lang = METIN[dil] ? dil : 'en';
+  document.title = m.sayfa;
+  var parcalar = document.querySelectorAll('[data-m]');
+  for (var i = 0; i < parcalar.length; i++) parcalar[i].textContent = m[parcalar[i].getAttribute('data-m')];
+
+  // Kod adresin # sonrasındaki bölümünde gelir; bu bölüm sunucuya gönderilmez.
+  var kod = decodeURIComponent(location.hash.slice(1)).replace(/\s+/g, '');
+  if (!/^\d{6,10}$/.test(kod)) { document.getElementById('yok').hidden = false; return; }
+
+  var kutu = document.getElementById('kod');
+  var dugme = document.getElementById('kopyala');
+  var durum = document.getElementById('durum');
+  kutu.textContent = kod;
+  document.getElementById('var').hidden = false;
+
+  function eskiYol() {
+    var alan = document.createElement('textarea');
+    alan.value = kod;
+    alan.setAttribute('readonly', '');
+    alan.style.position = 'fixed';
+    alan.style.opacity = '0';
+    document.body.appendChild(alan);
+    alan.select();
+    var oldu = false;
+    try { oldu = document.execCommand('copy'); } catch (e) { oldu = false; }
+    document.body.removeChild(alan);
+    return oldu;
+  }
+  function bildir(oldu) {
+    durum.textContent = oldu ? m.kopyalandi : m.olmadi;
+    if (oldu) dugme.textContent = '✓ ' + m.kopyala;
+  }
+  dugme.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(kod).then(function () { bildir(true); }, function () { bildir(eskiYol()); });
+    } else {
+      bildir(eskiYol());
+    }
+  });
+})();
+</script>
+</body>
+</html>
